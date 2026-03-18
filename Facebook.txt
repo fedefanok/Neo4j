@@ -1,0 +1,41 @@
+
+MERGE (alice:Persona {nome: "Alice"})
+MERGE (bob:Persona {nome: "Bob"})
+MERGE (carol:Persona {nome: "Carol"})
+MERGE (dan:Persona {nome: "Dan"})
+
+MERGE (alice)-[:AMICO]->(bob)
+MERGE (bob)-[:AMICO]->(alice)
+
+MERGE (alice)-[:AMICO]->(carol)
+MERGE (carol)-[:AMICO]->(alice)
+
+MERGE (bob)-[:AMICO]->(dan)
+MERGE (dan)-[:AMICO]->(bob);
+
+MATCH (a:Persona)-[:AMICO]->(b:Persona)
+WHERE a.nome < b.nome
+RETURN a.nome, b.nome;
+
+VEDERE IL GRAFO
+MATCH (n)-[r]->(m)
+RETURN n, r, m;
+
+Tutti gli amici di Alice
+MATCH (alice:Persona {nome: "Alice"})-[:AMICO]->(amico)
+RETURN amico.nome;
+
+Chi è amico di Bob
+MATCH (p:Persona)-[:AMICO]->(bob:Persona {nome: "Bob"})
+RETURN p.nome;
+
+Numero amici per persona
+MATCH (p:Persona)
+OPTIONAL MATCH (p)-[:AMICO]->(amico)
+RETURN p.nome, COUNT(amico) AS numero_amici;
+
+
+Mostrare ogni coppia UNA SOLA VOLTA
+MATCH (a:Persona)-[:AMICO]->(b:Persona)
+WHERE a.nome < b.nome
+RETURN a.nome, b.nome;

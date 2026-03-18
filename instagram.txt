@@ -1,0 +1,27 @@
+MERGE (anna:Utente {nome: "Anna"}) SET anna.followers = 800
+MERGE (luca:Utente {nome: "Luca"}) SET luca.followers = 1000000
+MERGE (marco:Utente {nome: "Marco"}) SET marco.followers = 330
+MERGE (giulia:Utente {nome: "Giulia"}) SET giulia.followers = 100
+MERGE (elena:Utente {nome: "Elena"}) SET elena.followers = 1200
+
+MERGE (anna)-[:SEGUE]->(luca)
+MERGE (anna)-[:SEGUE]->(marco)
+MERGE (marco)-[:SEGUE]->(anna)
+MERGE (giulia)-[:SEGUE]->(anna)
+MERGE (giulia)-[:SEGUE]->(luca)
+MERGE (giulia)-[:SEGUE]->(marco)
+MERGE (giulia)-[:SEGUE]->(elena);
+
+MATCH (n)-[r]->(m)
+RETURN n, r, m;
+MATCH (u:Utente)
+
+OPTIONAL MATCH (f)-[:SEGUE]->(u)  // chi segue u
+WITH u, COUNT(f) AS numero_follower
+WHERE numero_follower > 1
+RETURN u.nome AS Utente, numero_follower AS Followers
+ORDER BY numero_follower DESC;
+
+MATCH (u:Utente)
+WHERE NOT (u)-[:SEGUE]->()  // u non ha relazioni in uscita
+RETURN u.nome AS Utente;
